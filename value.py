@@ -62,6 +62,12 @@ class Value:
     def __sub__(self, other):
         return self +(-other)
 
+    def __rsub__(self, other):      # other - self
+        return other + (-self)
+
+    def __rtruediv__(self, other):  # other / self
+        return other * self**-1
+
     def tanh(self):
         x = self.data
         t = (math.exp(2*x)-1)/(math.exp(2*x)+1)
@@ -139,64 +145,3 @@ class MLP:
     def parameters(self):
         return [p for layer in self.layers for p in layer.parameters()]
 
-x= [2.0,3.0,-1.0]
-n = MLP(3,[4,4,1])
-ys = [1.0, -1.0, -1.0, 1.0]   # οι τιμές-στόχοι
-xs = [
-    [2.0,3.0,-1.0],
-    [3.0,-1.0,0.5],
-    [0.5,1.0,1.0],
-    [1.0,1.0,-1.0],
-]
-for k in range(20):
-    
-    #forward pass
-    ypred = [n(x) for x in xs]
-    loss = sum((yout-ygt)**2 for ygt,yout in zip(ys,ypred))
-
-    for p in n.parameters():# if i dont make it zero, the grads accumulate
-        p.grad = 0.0
-    
-    # backward pass
-    loss.backward()
-
-    #update
-    for p in n.parameters():
-        p.data += -0.05 * p.grad
-
-    print(k, loss.data)
-
-
-
-
-
-a = Value(2.0)
-b = Value(4.0,)
-e= a-b
-c = Value(10.0,)
-d = a*b + c; 
-#print(e)
-
-#inputs x1,x2
-x1 = Value(2.0)
-x2 = Value(0.0)
-
-#weights w1,w2
-w1 = Value(-3.0)
-w2 = Value(1.0)
-
-#bias
-b = Value(8.0)
-
-#x1*w1+x2*w2
-x1w1 = x1*w1
-x2w2 = x2*w2
-x1w1x2w2 = x1w1 + x2w2
-n = x1w1x2w2 + b
-#---o = n.tanh()
-e = (2*n).exp()
-o = (e-1) / (e+1)
-#---
-o.backward()
-#print(n.data, o.data)
-#print(n.grad, x1.grad, w1.grad, x2.grad, w2.grad, b.grad)
