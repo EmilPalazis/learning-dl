@@ -128,11 +128,6 @@ class Layer:
         return outs[0] if len(outs) ==1 else outs
     def parameters(self):
        return [p for neuron in self.neurons for p in neuron.parameters()]
-        #params = [] 
-        #for neuron in self.neurons:
-            #ps = neuron.parameters
-            #params.extend(ps)
-        #return params
 
 class MLP:
     def __init__(self,nin,nouts):
