@@ -6,3 +6,6 @@
 .DS_Store
 
 data/
+
+cold_*.py
+test_cold_*.py
